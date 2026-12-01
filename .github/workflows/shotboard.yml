@@ -31,17 +31,7 @@ jobs:
       - name: Install application source on first run
         run: |
           if [ -f shotboard-source.part00 ]; then
-            python - <<'PY'
-            import base64
-            from pathlib import Path
-            parts = sorted(Path('.').glob('shotboard-source.part*'))
-            if len(parts) != 8:
-                raise SystemExit(f'Expected 8 archive segments, found {len(parts)}')
-            encoded = ''.join(p.read_text(encoding='ascii').strip() for p in parts)
-            archive = Path('/tmp/shotboard-source.tar.xz')
-            archive.write_bytes(base64.b64decode(encoded, validate=True))
-            for p in parts: p.unlink()
-            PY
+            python -c 'import base64, pathlib; p=sorted(pathlib.Path(".").glob("shotboard-source.part*")); assert len(p)==8, f"Expected 8 parts, found {len(p)}"; b="".join(x.read_text(encoding="ascii").strip() for x in p); pathlib.Path("/tmp/shotboard-source.tar.xz").write_bytes(base64.b64decode(b, validate=True)); [x.unlink() for x in p]'
             tar -xJf /tmp/shotboard-source.tar.xz --exclude='./.github/workflows/*'
             rm /tmp/shotboard-source.tar.xz
           fi
