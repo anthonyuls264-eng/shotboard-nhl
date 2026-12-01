@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090f1b" />
+  <meta name="description" content="Shotboard: an independent NHL shots-on-goal research dashboard with automatically updated player logs and hit-rate charts." />
+  <title>Shotboard | NHL Shots Research</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark"><span class="brand-strokes">▥</span></div><div><strong>SHOTBOARD</strong><span>HOCKEY RESEARCH LAB</span></div></div>
+      <div class="top-right"><span class="season-tag" id="season-badge">NHL SEASON</span><span class="live-pill" id="sync-status"><i></i> Loading data</span></div>
+    </header>
+    <main>
+      <section class="hero"><div class="hero-copy"><p class="eyebrow">THE NHL SHOTS LAB</p><h1>See the shots.<br><em>Know the trends.</em></h1><p>Every available skater. Every recorded game. Real shots, transparent hit rates, and upcoming matchups—refreshed by a scheduled data pipeline.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="puck"><div></div></div><span class="hero-art-text">SOG<span>ANALYTICS</span></span></div></section>
+      <section class="stats-strip" aria-label="Coverage and data status"><div><span>SKATERS TRACKED</span><strong id="stat-players">—</strong></div><div><span>PLAYER GAMES</span><strong id="stat-games">—</strong></div><div><span>TEAMS</span><strong id="stat-teams">32</strong></div><div><span>LAST DATA SYNC</span><strong id="stat-updated" class="smaller">Not yet synced</strong></div></section>
+      <section id="data-banner" class="data-banner hidden" role="status"></section>
+      <section class="workbench"><div class="section-heading"><div><p class="eyebrow">PLAYER EXPLORER</p><h2>Shots on goal</h2></div><div class="section-description">Hits are observed results—not predictions or odds.</div></div>
+        <div class="controls"><label class="control search-control"><span>SEARCH SKATERS</span><div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" placeholder="Search a player..." autocomplete="off" /></div></label>
+          <label class="control"><span>TEAM</span><select id="team"><option value="ALL">All teams</option></select></label>
+          <label class="control"><span>LAST GAMES</span><select id="period"><option value="5">Last 5</option><option value="10" selected>Last 10</option><option value="20">Last 20</option><option value="82">Season</option></select></label>
+          <label class="control"><span>HOME / AWAY</span><select id="venue"><option value="ALL">All games</option><option value="H">Home only</option><option value="A">Away only</option></select></label>
+        </div>
+        <div class="toolbar"><div class="shot-settings"><span class="setting-label">SHOT TARGET</span><div id="threshold-buttons" class="pills" role="group" aria-label="Shots target"><button data-threshold="1">1+</button><button data-threshold="2">2+</button><button data-threshold="3" class="active">3+</button><button data-threshold="4">4+</button><button data-threshold="5">5+</button><button data-threshold="6">6+</button></div></div><div class="other-options"><label class="watch-only"><input type="checkbox" id="watch-only" /> Watchlist only</label><label class="watch-only"><input type="checkbox" id="include-inactive" /> Past players</label><label class="sort-wrap">SORT <select id="sort"><option value="rate">Hit rate</option><option value="shots">Avg. shots</option><option value="recent">Last game SOG</option><option value="name">Player name</option></select></label></div></div>
+        <div class="table-top"><div><span class="result-count" id="result-count">— results</span><span class="results-detail" id="result-description"></span></div><span class="data-source">SOURCE: NHL PUBLIC DATA FEEDS</span></div>
+        <div class="table-scroller"><table class="stats-table"><thead><tr><th>PLAYER</th><th>UPCOMING</th><th>GAMES</th><th>HIT RATE</th><th>AVG SOG</th><th>RECENT SHOTS</th><th>FOLLOW</th></tr></thead><tbody id="player-table"><tr><td colspan="7" class="empty-table">Loading Shotboard...</td></tr></tbody></table></div><div class="table-footer"><span id="paging-message"></span><button id="show-more" type="button" class="more-btn hidden">Show more players</button></div>
+      </section>
+      <footer><div class="brand footer-brand"><div class="brand-mark"><span>▥</span></div><div><strong>SHOTBOARD</strong><span>THE NHL SHOTS LAB</span></div></div><p>Independent research tool. Shot counts are historical observations. Not affiliated with the NHL or any sportsbook. Missing or partial feeds are flagged rather than replaced with estimates.</p></footer>
+    </main>
+  </div>
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Player shot history"><div class="modal-underlay" id="modal-underlay"></div><div class="modal-card"><button id="modal-close" class="modal-close" aria-label="Close player details">×</button><div id="modal-content"></div></div></div>
+</body>
+</html>
