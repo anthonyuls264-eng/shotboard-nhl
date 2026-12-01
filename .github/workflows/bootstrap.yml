@@ -1,74 +1,10 @@
-name: Install Shotboard and import NHL data
+name: Bootstrap workflow (manual only)
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: write
-
-concurrency:
-  group: shotboard-bootstrap
-  cancel-in-progress: false
-
 jobs:
-  build:
+  note:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.13'
-      - name: Reassemble and install application source
-        run: |
-          python - <<'PY'
-          import base64
-          from pathlib import Path
-          parts = sorted(Path('.').glob('shotboard-source.part*'))
-          if len(parts) != 8:
-              raise SystemExit(f'Expected 8 archive segments, found {len(parts)}')
-          encoded = ''.join(p.read_text(encoding='ascii').strip() for p in parts)
-          archive = Path('/tmp/shotboard-source.tar.xz')
-          archive.write_bytes(base64.b64decode(encoded, validate=True))
-          for p in parts: p.unlink()
-          PY
-          tar -xJf /tmp/shotboard-source.tar.xz
-          rm /tmp/shotboard-source.tar.xz
-          rm -f .github/workflows/bootstrap.yml
-      - name: Run parser and integration tests
-        run: python -m unittest discover -s tests -v
-      - name: Import real NHL rosters, game logs, scores, and schedules
-        run: python -m scripts.update_data --workers 5 --seasons 3
-      - name: Commit application and verified data
-        run: |
-          git config user.name "shotboard-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "Install Shotboard and save verified NHL data"
-            git push
-          fi
-      - name: Build website
-        run: python -m scripts.build_site
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: dist
-
-  publish:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    steps:
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Publish Shotboard
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - run: echo "The daily Shotboard updater is the shotboard.yml workflow."
